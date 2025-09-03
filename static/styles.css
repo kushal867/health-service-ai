@@ -1,0 +1,36 @@
+:root { --bg:#f9fafb; --text:#1f2937; --muted:#6b7280; --brand:#10b981; --brand-600:#059669; --card:#ffffff; --border:#e5e7eb; }
+[data-theme="dark"] { --bg:#0b1020; --text:#e5e7eb; --muted:#9ca3af; --brand:#10b981; --brand-600:#0ea37d; --card:#0f172a; --border:#1f2937; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+.container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+.topbar { background: var(--card); border-bottom: 1px solid var(--border); }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+.brand { font-weight: 700; letter-spacing: 0.3px; }
+.links a, .links .user, .links button { margin-left: 12px; color: var(--text); text-decoration: none; }
+
+main.container { padding: 24px 16px; }
+.footer { text-align: center; padding: 16px 0; color: var(--muted); border-top: 1px solid var(--border); margin-top: 40px; background: var(--card); }
+
+.btn { background: var(--brand); color: #fff; padding: 10px 14px; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; font-weight: 600; }
+.btn:hover { background: var(--brand-600); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+.grid { display: grid; gap: 16px; }
+
+.messages { list-style: none; padding: 0; margin: 0 0 16px 0; }
+.message { padding: 10px; margin-bottom: 10px; border-radius: 8px; background: #eef6ee; border: 1px solid #cfe9cf; }
+.message.error { background: #fde7e9; border-color: #fcc; }
+.message.success { background: #e6f4ea; border-color: #bfe5cb; }
+
+form .field { margin-bottom: 14px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea, input[type="text"], input[type="password"] { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
+.help, .errorlist { color: #b00020; margin-top: 6px; }
+
+.pagination { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.pagination .btn { padding: 6px 10px; }
+

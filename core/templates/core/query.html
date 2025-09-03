@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Enter Your Symptoms</h2>
+    <form method="post" id="symptomForm">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="field">
+            {{ form.symptoms.label_tag }}
+            {{ form.symptoms }}
+            {% if form.symptoms.errors %}
+                <div class="help">{{ form.symptoms.errors|striptags }}</div>
+            {% endif %}
+        </div>
+        <button class="btn" type="submit">Get Medicine Suggestion</button>
+    </form>
+</div>
+<script>
+(function(){
+  const ta = document.querySelector('textarea');
+  const form = document.getElementById('symptomForm');
+  function autosize(){ if(!ta) return; ta.style.height='auto'; ta.style.height = (ta.scrollHeight+2)+'px'; }
+  if(ta){ ta.addEventListener('input', autosize); autosize(); }
+  if(form){ form.addEventListener('submit', function(){
+    const btn = form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled = true; btn.textContent = 'Generating...'; }
+  }); }
+})();
+</script>
+{% endblock %}

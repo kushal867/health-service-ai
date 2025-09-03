@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid">
+    <div class="card">
+        <h2>Your Query History</h2>
+        {% if page_obj and page_obj.object_list %}
+        <ul>
+            {% for query in page_obj %}
+            <li style="margin-bottom:12px;">
+                <div style="color:var(--muted); font-size: 13px;">{{ query.created_at|date:"Y-m-d H:i" }}</div>
+                <div><strong>Symptoms:</strong> {{ query.symptoms }}</div>
+                <div><strong>AI Suggestion:</strong><br>{{ query.ai_suggestion|linebreaksbr }}</div>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a class="btn ghost" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="btn ghost" href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </div>
+        {% else %}
+            <p>No queries yet.</p>
+        {% endif %}
+        <p><a class="btn" href="{% url 'query' %}">Submit New Query</a></p>
+    </div>
+</div>
+{% endblock %}

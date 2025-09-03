@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health AI</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container nav">
+            <div class="brand">Health AI</div>
+            <nav class="links">
+                <a href="{% url 'query' %}">Submit Symptoms</a>
+                <a href="{% url 'history' %}">History</a>
+                {% if user.is_authenticated %}
+                    <span class="user">Hi, {{ user.username }}</span>
+                    <a href="{% url 'logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                {% endif %}
+                <button id="themeToggle" class="btn ghost" aria-label="Toggle dark mode">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="message {{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}
+        <!-- Page-specific content will go here -->
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">&copy; 2025 Health AI. All rights reserved.</div>
+    </footer>
+    <script>
+    (function(){
+        const key = 'healthai-theme';
+        const root = document.documentElement;
+        const btn = document.getElementById('themeToggle');
+        function applyTheme(t){ root.dataset.theme = t; }
+        function current(){ return localStorage.getItem(key) || 'light'; }
+        function toggle(){ const t = current()==='light'?'dark':'light'; localStorage.setItem(key,t); applyTheme(t); }
+        applyTheme(current());
+        if(btn) btn.addEventListener('click', toggle);
+    })();
+    </script>
+</body>
+</html>

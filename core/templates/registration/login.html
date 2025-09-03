@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:420px; margin:0 auto;">
+    <h2>Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="field">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+            {% if form.username.errors %}
+                <div class="help">{{ form.username.errors|striptags }}</div>
+            {% endif %}
+        </div>
+        <div class="field">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+            {% if form.password.errors %}
+                <div class="help">{{ form.password.errors|striptags }}</div>
+            {% endif %}
+        </div>
+        <button class="btn" type="submit">Login</button>
+    </form>
+</div>
+{% endblock %}
